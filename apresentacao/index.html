@@ -713,7 +713,6 @@ mtd{text-align:left;padding:2px .5em}
             <ul class="fx-itens">
               <li>MaxVer, RF, RF com contexto 5&nbsp;×&nbsp;5 e CNN&nbsp;5&nbsp;×&nbsp;5</li>
               <li>Validação cruzada no Pará: 5 divisões por órbita-ponto</li>
-              <li>CNN: perda ponderada, aumento de dados e parada antecipada</li>
               <li>Calibração por temperatura quando reduz a NLL</li>
               <li>Probabilidade de cada data em Belterra: média dos 5 modelos</li>
             </ul>
@@ -749,7 +748,7 @@ mtd{text-align:left;padding:2px .5em}
         <div class="clf"><div class="jan" data-n="1"></div><div class="tipo">Paramétrico · pixel</div><h3>MaxVer</h3><p>Máxima verossimilhança gaussiana: uma normal multivariada por classe, no pixel central. É o classificador do CMAP original.</p></div>
         <div class="clf"><div class="jan" data-n="1"></div><div class="tipo">Não paramétrico · pixel</div><h3>RF</h3><p>Random Forest com 200 árvores no pixel central. A probabilidade é a fração das árvores que votam em cada classe.</p></div>
         <div class="clf"><div class="jan" data-n="5"></div><div class="tipo">Não paramétrico · janela</div><h3>RF com contexto 5 × 5</h3><p>O pixel central mais a média e o desvio-padrão de cada banda na janela de 5 × 5. É o controle da CNN.</p></div>
-        <div class="clf destaq"><div class="jan" data-n="5"></div><div class="tipo">Aprendizado profundo · janela</div><h3>CNN 5 × 5</h3><p>Rede convolucional rasa: duas camadas 3 × 3 (32 e 64 filtros) e 26.852 parâmetros, que aprende os padrões espaciais da janela.</p></div>
+        <div class="clf destaq"><div class="jan" data-n="5"></div><div class="tipo">Aprendizado profundo · janela</div><h3>CNN 5 × 5</h3><p>Rede convolucional rasa: duas convoluções 3x3, com 32 e 64 filtros, batch normalization e ReLU, padding, flatten e dropout de 0.3</p></div>
       </div>
       <div class="dois" style="margin-top:44px">
         <div class="texto">
